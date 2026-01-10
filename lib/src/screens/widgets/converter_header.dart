@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 class ConverterHeader extends StatelessWidget {
-  const ConverterHeader({super.key});
+  final VoidCallback onLoadExample;
+
+  const ConverterHeader({super.key, required this.onLoadExample});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,7 @@ class ConverterHeader extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: 'Inter',
                       fontSize: 16,
-                      color: Colors.white.withOpacity(0.7),
+                      color: Colors.white.withValues(alpha: 0.7),
                     ),
                   ),
                 ],
@@ -40,7 +42,7 @@ class ConverterHeader extends StatelessWidget {
             ],
           ),
           ElevatedButton(
-            onPressed: () {},
+            onPressed: onLoadExample,
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF2563EB),
               foregroundColor: Colors.white,
