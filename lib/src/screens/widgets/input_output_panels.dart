@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:dart_code_viewer2/dart_code_viewer2.dart';
 
 class InputOutputPanels extends StatefulWidget {
   final TextEditingController inputController;
@@ -202,21 +203,30 @@ class _InputOutputPanelsState extends State<InputOutputPanels> {
                             color: Colors.white.withValues(alpha: 0.1),
                           ),
                         ),
-                        padding: const EdgeInsets.all(24),
+                        padding: EdgeInsets.zero,
+                        clipBehavior: Clip.antiAlias,
                         child: SingleChildScrollView(
+                          scrollDirection: Axis.vertical,
                           child: ListenableBuilder(
                             listenable: widget.outputController,
                             builder: (context, child) {
                               final text = widget.outputController.text;
-                              return Text(
-                                text.isEmpty
-                                    ? '// Example code will appear here'
-                                    : text,
-                                style: const TextStyle(
-                                  color: Colors.white70,
-                                  fontFamily: 'monospace',
-                                  fontSize: 14,
-                                ),
+                              if (text.isEmpty) {
+                                return const Padding(
+                                  padding: EdgeInsets.all(20.0),
+                                  child: Text(
+                                    '// Tu código Dart generado aparecerá aquí...',
+                                    style: TextStyle(
+                                      color: Colors.white38,
+                                      fontSize: 14,
+                                      fontFamily: 'monospace',
+                                    ),
+                                  ),
+                                );
+                              }
+                              return DartCodeViewer(
+                                text,
+                                showCopyButton: false,
                               );
                             },
                           ),

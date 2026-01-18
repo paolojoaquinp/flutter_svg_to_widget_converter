@@ -1,5 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import '../data/repositories/converter_repository_impl.dart';
+import '../domain/repositories/i_converter_repository.dart';
 import 'widgets/converter_header.dart';
 import 'widgets/input_output_panels.dart';
 
@@ -13,6 +15,7 @@ class ConverterScreen extends StatefulWidget {
 class _ConverterScreenState extends State<ConverterScreen> {
   final TextEditingController _inputController = TextEditingController();
   final TextEditingController _outputController = TextEditingController();
+  final IConverterRepository _repository = ConverterRepositoryImpl();
 
   Future<void> _loadExample() async {
     try {
@@ -29,26 +32,11 @@ class _ConverterScreenState extends State<ConverterScreen> {
     }
   }
 
-  void _convertCode() {
+  Future<void> _convertCode() async {
     if (_inputController.text.isEmpty) return;
 
     final svgCode = _inputController.text;
-    final dartCode =
-        """
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-
-class MySvgWidget extends StatelessWidget {
-  const MySvgWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return SvgPicture.string(
-      r'''$svgCode''',
-    );
-  }
-}
-""";
+    final dartCode = await _repository.convertSvgToDart(svgCode, 'MySvgWidget');
     _outputController.text = dartCode;
   }
 
